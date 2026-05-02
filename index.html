@@ -1,0 +1,89 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>MediLogic AI | Advanced Expert System</title>
+    <link rel="stylesheet" href="style.css">
+    <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@300;400;600;800&display=swap" rel="stylesheet">
+    <script src="https://unpkg.com/lucide@latest"></script>
+</head>
+<body>
+    <div class="glass-bg"></div>
+    
+    <div class="app-container fade-in">
+        <header>
+            <div class="brand">
+                <div class="icon-box"><i data-lucide="dna"></i></div>
+                <h1>Medi<span>Logic</span> AI</h1>
+            </div>
+            <div class="system-badge">
+                <span class="dot"></span> PROLOG ENGINE ACTIVE
+            </div>
+        </header>
+
+        <main class="dashboard">
+            <section class="input-panel">
+                <div class="panel-header">
+                    <h2><i data-lucide="thermometer"></i> Symptom Selection</h2>
+                    <p>Select all clinical indicators observed</p>
+                </div>
+
+                <div class="chip-grid" id="symptom-grid">
+                    </div>
+
+                <button id="analyze-btn" class="main-cta" onclick="diagnose()">
+                    <span class="btn-content">
+                        <i data-lucide="zap"></i>
+                        RUN NEURAL DIAGNOSIS
+                    </span>
+                    <div class="loader hidden"></div>
+                </button>
+            </section>
+
+            <section class="result-panel">
+                <div id="placeholder-msg">
+                    <i data-lucide="activity"></i>
+                    <p>Awaiting symptom input for analysis...</p>
+                </div>
+
+                <div id="analysis-report" class="hidden">
+                    <div class="report-card">
+                        <div class="report-header">
+                            <span class="risk-label" id="risk-badge">STABLE</span>
+                            <span class="timestamp" id="time-stamp"></span>
+                        </div>
+                        
+                        <h2 id="diagnosis-name">NO MATCH</h2>
+                        
+                        <div class="metrics">
+                            <div class="metric">
+                                <span class="label">Logic Score</span>
+                                <span class="value" id="score-val">0</span>
+                            </div>
+                            <div class="metric">
+                                <span class="label">Confidence</span>
+                                <span class="value" id="conf-val">0%</span>
+                            </div>
+                        </div>
+
+                        <div class="gauge-wrapper">
+                            <div class="gauge-track">
+                                <div id="gauge-fill" class="gauge-bar"></div>
+                            </div>
+                        </div>
+
+                        <div class="recommendation">
+                            <i data-lucide="info"></i>
+                            <p id="rec-text">AI diagnosis provided for educational reference only.</p>
+                        </div>
+                    </div>
+                </div>
+            </section>
+        </main>
+    </div>
+
+    <script src="script.js"></script>
+    <script>lucide.createIcons();</script>
+</body>
+</html>
